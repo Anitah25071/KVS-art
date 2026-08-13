@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalakriti — KV Student Art & Culture Hub</title>
+<meta name="description" content="A colourful home for Kendriya Vidyalaya students to explore art, share their artwork, and learn from teachers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mulish:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFBF2;
+    --paper-warm:#FFF3DE;
+    --ink:#2B2438;
+    --ink-soft:#5B5468;
+    --coral:#FF6B5B;
+    --teal:#12A594;
+    --gold:#FFB627;
+    --indigo:#5B4B8A;
+    --pink:#F2637E;
+    --line:rgba(43,36,56,0.10);
+    --accent:#FF6B5B;
+    --radius:22px;
+    --shadow:0 10px 30px rgba(43,36,56,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Mulish',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Baloo 2',cursive;
+    margin:0 0 .4em 0;
+    font-weight:700;
+    letter-spacing:.2px;
+  }
+  a{color:inherit;}
+  img,svg{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    display:inline-block;
+    font-family:'Baloo 2',cursive;
+    font-size:.8rem;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding:6px 16px;
+    border-radius:999px;
+    color:#fff;
+    margin-bottom:14px;
+  }
+  .section-head{max-width:640px;margin:0 auto 44px auto;text-align:center;}
+  .section-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);}
+  .section-head p{color:var(--ink-soft);font-size:1.05rem;}
+  .brush-underline{
+    position:relative;
+    display:inline-block;
+  }
+  .brush-underline::after{
+    content:"";
+    position:absolute;
+    left:-4%;
+    right:-4%;
+    bottom:-6px;
+    height:12px;
+    background:var(--accent);
+    opacity:.35;
+    border-radius:12px 18px 14px 20px / 8px 12px 9px 14px;
+    transform:rotate(-1deg);
+    transition:background .4s ease;
+    z-index:-1;
+  }
+  section{padding:88px 0;position:relative;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,251,242,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1180px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Baloo 2',cursive;font-weight:800;font-size:1.3rem;}
+  .logo-mark{
+    width:38px;height:38px;border-radius:11px;
+    background:conic-gradient(from 200deg,var(--coral),var(--gold),var(--teal),var(--indigo),var(--pink),var(--coral));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    flex-shrink:0;
+  }
+  .logo-mark span{color:#fff;font-size:1.1rem;}
+  .navlinks{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+  .navlinks button{
+    font-family:'Baloo 2',cursive;
+    font-weight:600;
+    font-size:.95rem;
+    background:none;border:none;cursor:pointer;
+    color:var(--ink);
+    padding:9px 14px;border-radius:999px;
+    display:flex;align-items:center;gap:8px;
+    transition:background .25s ease, color .25s ease;
+  }
+  .navlinks button .dab{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .navlinks button:hover{background:var(--paper-warm);}
+  .navlinks button.active{background:var(--ink);color:#fff;}
+  .navlinks button.active .dab{outline:2px solid #fff;outline-offset:1px;}
+  .hamburger{display:none;background:none;border:2px solid var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;}
+  .hamburger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:70px 0 100px 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute;border-radius:50%;filter:blur(50px);opacity:.35;z-index:0;
+  }
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;}
+  .hero-eyebrow{
+    font-family:'Baloo 2',cursive;font-weight:700;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--coral);margin-bottom:18px;display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,5.2vw,3.7rem);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero h1 .sw1{color:var(--coral);}
+  .hero h1 .sw2{color:var(--teal);}
+  .hero h1 .sw3{color:var(--indigo);}
+  .hero p.lead{font-size:1.15rem;color:var(--ink-soft);max-width:520px;margin-bottom:34px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Baloo 2',cursive;font-weight:700;font-size:1rem;
+    padding:14px 26px;border-radius:16px;border:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .2s ease, box-shadow .2s ease;
+    text-decoration:none;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 22px rgba(43,36,56,.25);}
+  .btn-outline{background:transparent;color:var(--ink);border:2px solid var(--ink);}
+
+  .palette-wheel{
+    position:relative;
+    width:340px;height:340px;max-width:100%;
+    margin:0 auto;
+  }
+  .palette-svg{width:100%;height:100%;}
+  .palette-center{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:120px;height:120px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:'Baloo 2',cursive;font-weight:700;font-size:.85rem;
+    box-shadow:0 6px 16px rgba(43,36,56,.15);
+    padding:8px;
+  }
+
+  /* ---------- ARTICLES ---------- */
+  .article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .card{
+    background:#fff;border-radius:var(--radius);padding:26px;
+    box-shadow:var(--shadow);border:1px solid var(--line);
+    display:flex;flex-direction:column;gap:12px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(43,36,56,.16);}
+  .tag{
+    align-self:flex-start;font-family:'Baloo 2',cursive;font-weight:700;font-size:.75rem;
+    letter-spacing:.5px;text-transform:uppercase;color:#fff;
+    padding:5px 12px;border-radius:999px;
+  }
+  .card h3{font-size:1.25rem;}
+  .card p{color:var(--ink-soft);font-size:.96rem;margin:0;}
+  .read-more{
+    margin-top:auto;font-family:'Baloo 2',cursive;font-weight:700;font-size:.9rem;
+    background:none;border:none;cursor:pointer;color:var(--ink);
+    display:flex;align-items:center;gap:6px;padding:0;
+  }
+  .article-full{
+    display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);
+    color:var(--ink-soft);font-size:.95rem;
+  }
+  .card.open .article-full{display:block;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .art-card{
+    border-radius:var(--radius);overflow:hidden;background:#fff;
+    box-shadow:var(--shadow);border:1px solid var(--line);
+    cursor:pointer;
+  }
+  .art-visual{height:170px;position:relative;overflow:hidden;}
+  .art-body{padding:18px;}
+  .art-body h4{font-size:1.05rem;margin-bottom:2px;}
+  .art-body .meta{font-size:.8rem;color:var(--ink-soft);margin-bottom:8px;}
+  .art-body p{font-size:.88rem;color:var(--ink-soft);margin:0;display:none;}
+  .art-card.open .art-body p{display:block;}
+  .art-card.open .art-visual{height:120px;}
+
+  /* decorative visual patterns (original, non-reproductive) */
+  .pat-monalisa{background:linear-gradient(160deg,#3c2f2f,#7a5230 55%,#c99a4f);}
+  .pat-monalisa::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,230,190,.5),transparent 60%);}
+  .pat-starry{background:linear-gradient(180deg,#16326b,#274d8f 60%,#f2c14e);}
+  .pat-starry::after{content:"";position:absolute;inset:0;background:
+      radial-gradient(circle at 20% 20%,rgba(255,255,255,.7) 0 6px, transparent 7px),
+      radial-gradient(circle at 70% 15%,rgba(255,255,255,.6) 0 5px, transparent 6px),
+      radial-gradient(circle at 85% 35%,rgba(255,255,255,.55) 0 4px, transparent 5px),
+      radial-gradient(circle at 40% 60%,rgba(255,255,255,.35) 0 4px, transparent 5px);
+  }
+  .pat-scream{background:linear-gradient(180deg,#e06b1f,#f2a33c 45%,#a13d63);}
+  .pat-scream::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.18) 0 8px, transparent 8px 18px);}
+  .pat-ajanta{background:linear-gradient(160deg,#7a2e1d,#b5591f 55%,#e0a34a);}
+  .pat-ajanta::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 65% 55%,rgba(255,225,170,.45),transparent 55%);}
+  .pat-madhubani{background:#fdf1d6;}
+  .pat-madhubani::after{content:"";position:absolute;inset:8px;border:3px solid var(--coral);border-radius:10px;background:
+      repeating-linear-gradient(45deg,transparent 0 10px, rgba(91,75,138,.18) 10px 12px),
+      repeating-linear-gradient(-45deg,transparent 0 10px, rgba(18,165,148,.15) 10px 12px);
+  }
+  .pat-warli{background:#a9622f;}
+  .pat-warli::after{content:"";position:absolute;inset:0;background:
+      radial-gradient(circle at 30% 70%,#fff 0 4px, transparent 5px),
+      radial-gradient(circle at 45% 60%,#fff 0 4px, transparent 5px),
+      radial-gradient(circle at 60% 72%,#fff 0 4px, transparent 5px),
+      conic-gradient(from 0deg at 50% 30%, transparent 85%, #fff 85% 100%);
+  }
+  .pat-patta{background:linear-gradient(160deg,#7a1f2b,#b23a3a 50%,#e8b23d);}
+  .pat-patta::after{content:"";position:absolute;inset:6px;border:2px solid #fdf1d6;background:repeating-conic-gradient(#fdf1d688 0deg 10deg, transparent 10deg 20deg);}
+  .pat-bharatmata{background:linear-gradient(180deg,#f2a33c,#fff7e6 55%,#12A594);}
+  .pat-bharatmata::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.6),transparent 55%);}
+
+  .art-card.open{grid-column:span 2;}
+
+  /* ---------- VIDEOS ---------- */
+  .video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;}
+  .video-card{
+    background:#fff;border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid var(--line);
+  }
+  .video-frame{position:relative;padding-top:56.25%;background:#000;}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-info{padding:18px 20px;}
+  .video-info h4{font-size:1.05rem;margin-bottom:4px;}
+  .video-info p{margin:0;color:var(--ink-soft);font-size:.88rem;}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-wrap{
+    max-width:680px;margin:0 auto;
+    background:#fff;border-radius:28px;padding:36px;
+    box-shadow:var(--shadow);border:1px solid var(--line);
+  }
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-family:'Baloo 2',cursive;font-weight:700;}
+  .quiz-progress{
+    height:10px;border-radius:999px;background:var(--paper-warm);overflow:hidden;margin-bottom:26px;
+  }
+  .quiz-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--coral),var(--gold),var(--teal));transition:width .4s ease;}
+  #quiz-question{font-size:1.25rem;margin-bottom:20px;}
+  .quiz-options{display:grid;gap:12px;}
+  .quiz-options button{
+    text-align:left;font-family:'Mulish',sans-serif;font-weight:600;font-size:1rem;
+    padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:var(--paper);
+    cursor:pointer;transition:all .2s ease;
+  }
+  .quiz-options button:hover{border-color:var(--indigo);background:var(--paper-warm);}
+  .quiz-options button.correct{background:#DCF6E9;border-color:var(--teal);}
+  .quiz-options button.wrong{background:#FDE1DD;border-color:var(--coral);}
+  .quiz-options button:disabled{cursor:default;}
+  #quiz-result{display:none;text-align:center;}
+  #quiz-result h3{font-size:1.6rem;margin-bottom:10px;}
+  #quiz-result p{color:var(--ink-soft);margin-bottom:22px;}
+  .score-emoji{font-size:3rem;margin-bottom:10px;}
+
+  /* ---------- CONTRIBUTE ---------- */
+  .contribute-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .contribute-card{
+    border-radius:var(--radius);padding:32px;color:#fff;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .contribute-card.student{background:linear-gradient(150deg,var(--coral),var(--pink));}
+  .contribute-card.teacher{background:linear-gradient(150deg,var(--indigo),#382c63);}
+  .contribute-card h3{font-size:1.5rem;color:#fff;}
+  .contribute-card p{opacity:.92;margin-bottom:20px;}
+  .contribute-card .btn{background:#fff;color:var(--ink);}
+  .contribute-card .form-slot{
+    margin-top:18px;border:2px dashed rgba(255,255,255,.5);border-radius:16px;
+    padding:16px;font-size:.85rem;opacity:.9;
+  }
+
+  footer{
+    background:var(--ink);color:#fff;padding:50px 0 26px 0;margin-top:40px;
+  }
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  footer h4{color:#fff;font-size:1.1rem;}
+  footer p, footer a{color:rgba(255,255,255,.7);font-size:.9rem;text-decoration:none;}
+  .foot-bottom{text-align:center;margin-top:34px;font-size:.8rem;color:rgba(255,255,255,.45);}
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .palette-wheel{order:-1;width:230px;height:230px;}
+    .article-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .art-card.open{grid-column:span 2;}
+    .video-grid{grid-template-columns:1fr;}
+    .contribute-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;padding:12px 24px 20px;border-bottom:1px solid var(--line);}
+    .navlinks.show{display:flex;}
+    .hamburger{display:block;}
+  }
+  @media(max-width:560px){
+    .article-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .art-card.open{grid-column:span 2;}
+    section{padding:60px 0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">
+      <div class="logo-mark"><span>क</span></div>
+      Kalakriti
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="navlinks" id="navlinks">
+      <li><button data-target="home" data-color="#FF6B5B" class="active"><span class="dab" style="background:#FF6B5B"></span>Home</button></li>
+      <li><button data-target="articles" data-color="#FFB627"><span class="dab" style="background:#FFB627"></span>Articles</button></li>
+      <li><button data-target="gallery" data-color="#12A594"><span class="dab" style="background:#12A594"></span>Gallery</button></li>
+      <li><button data-target="videos" data-color="#5B4B8A"><span class="dab" style="background:#5B4B8A"></span>Videos</button></li>
+      <li><button data-target="quiz" data-color="#F2637E"><span class="dab" style="background:#F2637E"></span>Quiz</button></li>
+      <li><button data-target="contribute" data-color="#2B2438"><span class="dab" style="background:#2B2438"></span>Contribute</button></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-blob" style="width:340px;height:340px;background:var(--coral);top:-80px;left:-100px;"></div>
+  <div class="hero-blob" style="width:280px;height:280px;background:var(--teal);bottom:-60px;right:-60px;"></div>
+  <div class="wrap">
+    <div>
+      <span class="hero-eyebrow">Kendriya Vidyalaya · Student Art & Culture Hub</span>
+      <h1>Every student is an <span class="sw1">artist.</span><br>Every class has a <span class="sw2">story.</span><br>This is our <span class="sw3">gallery.</span></h1>
+      <p class="lead">Explore art from around the world and across India, watch videos, test your art knowledge, and share your own artwork — all in one colourful corner built for classes 3 to 12.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" data-target="gallery">🎨 Explore the Gallery</button>
+        <button class="btn btn-outline" data-target="contribute">📤 Submit Your Artwork</button>
+      </div>
+    </div>
+    <div class="palette-wheel">
+      <svg class="palette-svg" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#2B2438" stroke-width="2" stroke-dasharray="2 8"/>
+        <g id="wheel-dabs"></g>
+      </svg>
+      <div class="palette-center">Pick a colour,<br>start exploring</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARTICLES ================= -->
+<section id="articles" style="background:var(--paper-warm);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="background:var(--gold);">Read & Learn</span>
+      <h2 class="brush-underline">Articles for young art lovers</h2>
+      <p>Bite-sized reads on art history, Indian folk art, and the ideas behind great artworks.</p>
+    </div>
+    <div class="article-grid" id="article-grid"></div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="background:var(--teal);">Art & Stories</span>
+      <h2 class="brush-underline">Famous artworks, and the stories behind them</h2>
+      <p>Tap any card to reveal the story — who made it, when, and why it matters.</p>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- ================= VIDEOS ================= -->
+<section id="videos" style="background:var(--paper-warm);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="background:var(--indigo);">Watch & Discover</span>
+      <h2 class="brush-underline">Art videos worth your time</h2>
+      <p>A short curated playlist — from the Louvre to the villages of Bihar and Maharashtra.</p>
+    </div>
+    <div class="video-grid" id="video-grid"></div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="background:var(--pink);">Play</span>
+      <h2 class="brush-underline">The Art Quiz Challenge</h2>
+      <p>8 quick questions. How many can you get right?</p>
+    </div>
+    <div class="quiz-wrap">
+      <div id="quiz-active">
+        <div class="quiz-top"><span id="quiz-count">Question 1 of 8</span><span id="quiz-score">Score: 0</span></div>
+        <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz-progress-bar"></div></div>
+        <div id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+      <div id="quiz-result">
+        <div class="score-emoji" id="score-emoji">🎉</div>
+        <h3 id="result-title">Great job!</h3>
+        <p id="result-text"></p>
+        <button class="btn btn-primary" id="quiz-restart">🔁 Play Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTRIBUTE ================= -->
+<section id="contribute" style="background:var(--paper-warm);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="background:var(--ink);">Join In</span>
+      <h2 class="brush-underline">Add your voice to the wall</h2>
+      <p>Students share artwork. Teachers share videos and articles. Everything is checked before it goes live.</p>
+    </div>
+    <div class="contribute-grid">
+      <div class="contribute-card student">
+        <h3>🖍️ Student Art Corner</h3>
+        <p>Drawn something you're proud of? Upload a photo of your artwork along with your name and class. A teacher will review it before it's added to the gallery.</p>
+        <a class="btn" href="#" id="student-form-link" target="_blank" rel="noopener">Submit My Artwork</a>
+        <div class="form-slot">
+          Admin note: replace the link above (and the iframe below) with your school's Google Form link once it's created. See the setup guide provided alongside this file.
+        </div>
+      </div>
+      <div class="contribute-card teacher">
+        <h3>🎓 Teacher's Desk</h3>
+        <p>Share a video, article, or lesson for students. Paste a YouTube link or write your article text directly in the form — it'll be added to this page after review.</p>
+        <a class="btn" href="#" id="teacher-form-link" target="_blank" rel="noopener">Submit Content</a>
+        <div class="form-slot">
+          Admin note: same as above — connect this button to the teacher submission Google Form.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Kalakriti</h4>
+      <p>A student-built art & culture corner for our Kendriya Vidyalaya.</p>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <p><a data-target="articles" href="#articles">Articles</a> · <a data-target="gallery" href="#gallery">Gallery</a> · <a data-target="videos" href="#videos">Videos</a> · <a data-target="quiz" href="#quiz">Quiz</a></p>
+    </div>
+  </div>
+  <div class="foot-bottom">Made with 🎨 by and for KV students · Content reviewed by teachers before publishing</div>
+</footer>
+
+<script>
+/* ---------------- DATA ---------------- */
+const articles = [
+  {tag:"History", color:"#FF6B5B", title:"What Is Art? A Journey Through Time", excerpt:"From handprints on cave walls to art made on a screen — how the idea of 'art' has travelled through 40,000 years of human history.",
+   full:"Long before writing existed, people painted animals and hands on cave walls using charcoal and crushed earth. That instinct — to make marks that say 'I was here, I saw this, I felt this' — never went away. Ancient Egypt carved stories into stone. Medieval India built temples covered in sculpture. The Renaissance in Europe treated painting like a science of light and anatomy. In the 1900s, artists began breaking the rules on purpose — painting feelings instead of things you could see. Today, artists paint with tablets and code as easily as with a brush. The tools keep changing, but the reason stays the same: art is how humans think out loud."},
+  {tag:"Indian Art", color:"#12A594", title:"Colours of India: Our Folk Art Traditions", excerpt:"Madhubani, Warli, Pattachitra, Gond — India's villages have been making world-class art for centuries, long before it hung in galleries.",
+   full:"India's folk art wasn't made for museums — it was made for walls, floors, and festivals. Madhubani painting from Bihar uses double-lined borders and bright natural dyes, traditionally made by women for weddings and celebrations. Warli art from Maharashtra's tribal communities uses simple white geometric shapes — circles, triangles, and lines — on a mud-red background to show daily village life: farming, dancing, harvests. Pattachitra from Odisha tells religious stories on cloth or dried palm leaf, painted with incredibly fine detail. Gond art from Madhya Pradesh fills every figure with intricate patterns of dots and dashes. None of these styles needed an art school — they were passed from one generation to the next, hand to hand."},
+  {tag:"History", color:"#5B4B8A", title:"The Renaissance: When Art Learned to Breathe", excerpt:"Around the 1400s in Italy, painting suddenly learned how to show depth, light, and real human emotion. Here's what changed.",
+   full:"Before the Renaissance, most European paintings looked flat — figures lined up like paper cutouts. Then artists in Italy started studying real anatomy, real light, and mathematical perspective — the trick of making a flat surface look like it has depth. Leonardo da Vinci studied how muscles moved under skin. Michelangelo studied bone structure by observing bodies closely. The result was painting and sculpture that suddenly looked alive — you could sense weight, breath, and feeling in a painted face for the first time. This 200-year period produced some of the most recognised artworks in the world, and changed how art was made everywhere afterward."},
+  {tag:"Types of Art", color:"#FFB627", title:"Brush, Chisel, Pixel: The Many Forms of Art", excerpt:"Painting is just one kind of art. Sculpture, printmaking, textile art, photography, and digital art all count too — here's how they differ.",
+   full:"Painting uses colour on a flat surface — canvas, paper, or wall. Sculpture is three-dimensional; you can walk around it, and it's made by carving (taking material away, like stone) or modelling (building up, like clay). Printmaking involves creating an image on one surface — like a carved wood block — and transferring it onto another, so the same artwork can be made many times. Textile art includes embroidery, weaving, and tie-dye — art you can wear or hang. Photography captures a real moment of light. And digital art is made using software, tablets, and sometimes AI tools — the newest member of a very old family."},
+  {tag:"Colour Theory", color:"#F2637E", title:"The Secret Language of Colour", excerpt:"Why do some paintings feel calm and others feel loud? A lot of it comes down to colour choices artists make on purpose.",
+   full:"Every colour you see is built from three primary colours — red, blue, and yellow — which can't be mixed from anything else. Mix two primaries and you get a secondary colour: red and yellow make orange, blue and yellow make green. Artists also think in terms of warm colours (reds, oranges, yellows — they feel energetic and close) and cool colours (blues, greens, purples — they feel calm and distant). A sunset painting feels warm and alive because of orange and red. A rainy painting feels quiet because of blue and grey. Next time you look at any artwork, ask yourself: is this warm or cool — and how does that change how it feels?"},
+  {tag:"Movements", color:"#2B2438", title:"Art Movements That Changed the World", excerpt:"Impressionism, Cubism, Surrealism — big names, simple ideas. Here's what each one was actually trying to do.",
+   full:"Impressionism (1870s France) tried to capture a quick impression of light and movement, using visible brush strokes instead of smooth detail — Monet's paintings of water lilies are a good example. Cubism (1900s, led by Picasso) broke objects into geometric shapes and showed multiple angles of the same object at once, questioning what 'realistic' even means. Surrealism (1920s) painted dreams and the unconscious mind — impossible, strange scenes painted with total realism, like melting clocks. Each movement was really a group of artists disagreeing with the art that came before them, and inventing a new set of rules. That disagreement is how art keeps moving forward."}
+];
+
+const gallery = [
+  {id:"monalisa", pat:"pat-monalisa", title:"Mona Lisa", meta:"Leonardo da Vinci · c. 1503, Italy",
+   story:"A portrait of a woman with a famously hard-to-read expression — is she smiling or not? Leonardo used a technique called sfumato, blending colours so softly that there are no harsh outlines, which is part of why her expression seems to shift depending on how you look at her."},
+  {id:"starry", pat:"pat-starry", title:"The Starry Night", meta:"Vincent van Gogh · 1889, France",
+   story:"Painted from memory while van Gogh was staying at a hospital in southern France, this shows a swirling night sky over a quiet village. The thick, curling brushstrokes make the sky feel like it's moving — a technique called impasto, where paint is applied so thickly it has real texture."},
+  {id:"scream", pat:"pat-scream", title:"The Scream", meta:"Edvard Munch · 1893, Norway",
+   story:"One of the most recognisable faces in art — a figure on a bridge, gripping its head, against a blood-orange sky. Munch said he painted it after feeling a sudden, overwhelming wave of anxiety on an evening walk. It's considered an early and powerful example of Expressionism — painting feelings, not just appearances."},
+  {id:"ajanta", pat:"pat-ajanta", title:"Ajanta Cave Paintings", meta:"Unknown artists · c. 2nd century BCE – 6th century CE, Maharashtra",
+   story:"Painted deep inside 30 rock-cut caves in Maharashtra, these murals show scenes from the life of the Buddha using natural pigments made from minerals and plants. They're some of the oldest surviving paintings in India and were rediscovered by chance in 1819 after being hidden by jungle growth for centuries."},
+  {id:"madhubani", pat:"pat-madhubani", title:"Madhubani Painting", meta:"Traditional folk art · Bihar, India",
+   story:"Traditionally painted by women on freshly plastered mud walls for weddings and festivals, Madhubani art uses natural dyes and double-lined borders filled with patterns. Today it's painted on paper and cloth too, and several Madhubani artists have received India's national awards for keeping the tradition alive."},
+  {id:"warli", pat:"pat-warli", title:"Warli Painting", meta:"Traditional tribal art · Maharashtra, India",
+   story:"Made by the Warli tribal community using just white paint (traditionally rice paste) on a mud-red background, this style uses only circles, triangles, and lines to show harvests, dances, and daily village life — proof that you don't need many colours to tell a rich story."},
+  {id:"pattachitra", pat:"pat-patta", title:"Pattachitra", meta:"Traditional scroll art · Odisha, India",
+   story:"'Patta' means cloth and 'chitra' means picture — this art form paints religious stories, especially of Lord Jagannath, onto cloth stiffened with tamarind paste and chalk. Every border is filled with fine floral detail, and a single scroll can take weeks of patient work."},
+  {id:"bharatmata", pat:"pat-bharatmata", title:"Bharat Mata", meta:"Abanindranath Tagore · 1905, Bengal",
+   story:"Painted during India's freedom movement, this artwork imagines India as a mother figure holding symbols of food, clothing, learning, and spiritual life. It became a powerful visual symbol of the independence movement and helped establish a distinctly Indian style of modern painting."}
+];
+
+const videos = [
+  {yt:"B06PK4yZwvY", title:"The Mona Lisa — explained", desc:"A close look at Leonardo da Vinci's most famous portrait, in front of the actual painting at the Louvre. (Smarthistory)"},
+  {yt:"ndwOgL3ZgCQ", title:"Van Gogh's The Starry Night — explained", desc:"Why this swirling night sky became one of the most loved paintings in the world. (Smarthistory)"},
+  {yt:"rzEe9AKSTcI", title:"Madhubani Painting — step by step", desc:"A beginner-friendly tutorial showing the motifs and technique behind Bihar's famous folk art."},
+  {yt:"HSPq6C45ZEw", title:"Warli Art for Beginners", desc:"An easy, kid-friendly tutorial on drawing traditional Warli figures using simple shapes."}
+];
+
+const quizQuestions = [
+  {q:"Who painted the Mona Lisa?", options:["Vincent van Gogh","Leonardo da Vinci","Pablo Picasso","Michelangelo"], answer:1},
+  {q:"Madhubani painting traditionally comes from which Indian state?", options:["Odisha","Maharashtra","Bihar","Kerala"], answer:2},
+  {q:"What are the three primary colours?", options:["Red, Green, Blue","Red, Blue, Yellow","Orange, Purple, Green","Black, White, Grey"], answer:1},
+  {q:"'The Starry Night' is most closely linked with which art style?", options:["Cubism","Post-Impressionism","Pop Art","Renaissance"], answer:1},
+  {q:"Warli paintings are traditionally made using which colours?", options:["Gold and blue on black","White on a mud-red background","Rainbow colours on white paper","Black ink on yellow cloth"], answer:1},
+  {q:"What do we call art made by carving an image and printing it onto paper or cloth?", options:["Sculpture","Printmaking","Photography","Calligraphy"], answer:1},
+  {q:"Pattachitra scroll painting is a traditional art form from which state?", options:["Punjab","Odisha","Gujarat","Assam"], answer:1},
+  {q:"What do we call a 3D artwork, like a statue, that you can walk around?", options:["Mural","Sketch","Sculpture","Collage"], answer:2}
+];
+
+/* ---------------- RENDER ---------------- */
+const articleGrid = document.getElementById('article-grid');
+articles.forEach((a,i)=>{
+  const card = document.createElement('div');
+  card.className='card';
+  card.innerHTML = `
+    <span class="tag" style="background:${a.color}">${a.tag}</span>
+    <h3>${a.title}</h3>
+    <p>${a.excerpt}</p>
+    <div class="article-full">${a.full}</div>
+    <button class="read-more">Read more →</button>
+  `;
+  card.querySelector('.read-more').addEventListener('click',()=>{
+    card.classList.toggle('open');
+    card.querySelector('.read-more').textContent = card.classList.contains('open') ? 'Show less ↑' : 'Read more →';
+  });
+  articleGrid.appendChild(card);
+});
+
+const galleryGrid = document.getElementById('gallery-grid');
+gallery.forEach(g=>{
+  const card = document.createElement('div');
+  card.className='art-card';
+  card.innerHTML = `
+    <div class="art-visual ${g.pat}"></div>
+    <div class="art-body">
+      <h4>${g.title}</h4>
+      <div class="meta">${g.meta}</div>
+      <p>${g.story}</p>
+    </div>
+  `;
+  card.addEventListener('click',()=>card.classList.toggle('open'));
+  galleryGrid.appendChild(card);
+});
+
+const videoGrid = document.getElementById('video-grid');
+videos.forEach(v=>{
+  const card = document.createElement('div');
+  card.className='video-card';
+  card.innerHTML = `
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/${v.yt}" title="${v.title}" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <div class="video-info">
+      <h4>${v.title}</h4>
+      <p>${v.desc}</p>
+    </div>
+  `;
+  videoGrid.appendChild(card);
+});
+
+/* palette wheel dabs (hero) */
+const wheelColors = ["#FF6B5B","#FFB627","#12A594","#5B4B8A","#F2637E","#2B2438"];
+const wheelTargets = ["home","articles","gallery","videos","quiz","contribute"];
+const wheelG = document.getElementById('wheel-dabs');
+wheelColors.forEach((c,i)=>{
+  const angle = (i/wheelColors.length)*Math.PI*2 - Math.PI/2;
+  const cx = 100 + Math.cos(angle)*70;
+  const cy = 100 + Math.sin(angle)*70;
+  const circ = document.createElementNS("http://www.w3.org/2000/svg","circle");
+  circ.setAttribute("cx",cx); circ.setAttribute("cy",cy); circ.setAttribute("r",16);
+  circ.setAttribute("fill",c); circ.style.cursor="pointer";
+  circ.addEventListener('click',()=>{ goTo(wheelTargets[i], c); });
+  wheelG.appendChild(circ);
+});
+
+/* ---------------- NAV BEHAVIOUR ---------------- */
+function goTo(id, color){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  if(color) document.documentElement.style.setProperty('--accent', color);
+  document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active', b.dataset.target===id));
+}
+document.querySelectorAll('[data-target]').forEach(el=>{
+  el.addEventListener('click',(e)=>{
+    e.preventDefault();
+    goTo(el.dataset.target, el.dataset.color);
+    document.getElementById('navlinks').classList.remove('show');
+  });
+});
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navlinks').classList.toggle('show');
+});
+
+/* ---------------- QUIZ LOGIC ---------------- */
+let qIndex=0, score=0;
+const quizQuestionEl = document.getElementById('quiz-question');
+const quizOptionsEl = document.getElementById('quiz-options');
+const quizCountEl = document.getElementById('quiz-count');
+const quizScoreEl = document.getElementById('quiz-score');
+const quizProgressBar = document.getElementById('quiz-progress-bar');
+const quizActive = document.getElementById('quiz-active');
+const quizResult = document.getElementById('quiz-result');
+
+function loadQuestion(){
+  const item = quizQuestions[qIndex];
+  quizQuestionEl.textContent = item.q;
+  quizCountEl.textContent = `Question ${qIndex+1} of ${quizQuestions.length}`;
+  quizScoreEl.textContent = `Score: ${score}`;
+  quizProgressBar.style.width = `${(qIndex/quizQuestions.length)*100}%`;
+  quizOptionsEl.innerHTML='';
+  item.options.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.addEventListener('click',()=>selectAnswer(i,btn));
+    quizOptionsEl.appendChild(btn);
+  });
+}
+function selectAnswer(i,btn){
+  const item = quizQuestions[qIndex];
+  const buttons = quizOptionsEl.querySelectorAll('button');
+  buttons.forEach(b=>b.disabled=true);
+  if(i===item.answer){
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    buttons[item.answer].classList.add('correct');
+  }
+  setTimeout(()=>{
+    qIndex++;
+    if(qIndex<quizQuestions.length){ loadQuestion(); }
+    else { showResult(); }
+  },900);
+}
+function showResult(){
+  quizActive.style.display='none';
+  quizResult.style.display='block';
+  quizProgressBar.style.width='100%';
+  const pct = score/quizQuestions.length;
+  const emoji = document.getElementById('score-emoji');
+  const title = document.getElementById('result-title');
+  const text = document.getElementById('result-text');
+  if(pct>=0.8){ emoji.textContent='🏆'; title.textContent='Art Expert!'; }
+  else if(pct>=0.5){ emoji.textContent='🎨'; title.textContent='Nice work!'; }
+  else { emoji.textContent='🌱'; title.textContent='Good start!'; }
+  text.textContent = `You scored ${score} out of ${quizQuestions.length}. Check the Gallery and Articles sections to learn more!`;
+}
+document.getElementById('quiz-restart').addEventListener('click',()=>{
+  qIndex=0; score=0;
+  quizActive.style.display='block';
+  quizResult.style.display='none';
+  loadQuestion();
+});
+loadQuestion();
+
+/* ---------------- SCROLLSPY ---------------- */
+const sectionIds = ["home","articles","gallery","videos","quiz","contribute"];
+const sectionColors = {home:"#FF6B5B",articles:"#FFB627",gallery:"#12A594",videos:"#5B4B8A",quiz:"#F2637E",contribute:"#2B2438"};
+window.addEventListener('scroll',()=>{
+  let current = sectionIds[0];
+  sectionIds.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el.getBoundingClientRect().top < window.innerHeight*0.4) current = id;
+  });
+  document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active', b.dataset.target===current));
+  document.documentElement.style.setProperty('--accent', sectionColors[current]);
+},{passive:true});
+</script>
+</body>
+</html>
